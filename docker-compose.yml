@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  resolvex-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resolvex-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./app:/app/app
+      - ./pipeline:/app/pipeline
+      - ./models:/app/models
+      - ./utils:/app/utils
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Simple frontend for testing (serve app/ui.html)
+  resolvex-ui:
+    image: nginx:alpine
+    container_name: resolvex-ui
+    ports:
+      - "80:80"
+    volumes:
+      - ./app/ui.html:/usr/share/nginx/html/index.html:ro
+    depends_on:
+      - resolvex-api
+    restart: unless-stopped

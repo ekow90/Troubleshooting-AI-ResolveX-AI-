@@ -1,0 +1,56 @@
+# Virtual environments
+ai-env*/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# API Keys and secrets
+.env
+.env.local
+.env.*.local
+*.key
+secrets/
+credentials/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Data artifacts (large ML models)
+data/*.bin
+data/*.npy
+data/faiss_index*
+data/problem_embeddings*
+.cache/
+cache/
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Docker
+.dockerignore
+
+# pytest
+.pytest_cache/
+coverage/
+htmlcov/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
